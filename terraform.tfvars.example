@@ -35,3 +35,19 @@ common_labels = {
   environment = "dev"
   managed_by  = "terraform"
 }
+
+# Looker Core est facturé selon l'édition et le contrat.
+# Renseignez les variables OAuth via l'environnement, jamais dans ce fichier :
+# export TF_VAR_looker_oauth_client_id="..."
+# export TF_VAR_looker_oauth_client_secret="..."
+looker_enabled               = false
+looker_name                  = "data-platform-looker"
+looker_region                = "europe-west1"
+looker_platform_edition      = "LOOKER_CORE_STANDARD_ANNUAL"
+looker_public_ip_enabled     = true
+looker_allowed_email_domains = ["example.com"]
+
+# Cockpit BigQuery et alerte de saturation.
+monitoring_enabled                   = true
+bigquery_in_flight_jobs_threshold     = 100
+monitoring_notification_channel_ids = []

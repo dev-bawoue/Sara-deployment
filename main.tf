@@ -2,7 +2,7 @@
 # Déploiement automatisé d'instances Vertex AI Workbench avec optimisations
 
 terraform {
-  required_version = ">= 1.0"
+  required_version = ">= 1.2"
   required_providers {
     google = {
       source  = "hashicorp/google"
@@ -40,4 +40,28 @@ module "workbench" {
 
   # Labels communs
   common_labels = var.common_labels
+}
+
+resource "google_project_service" "looker" {
+  count = var.looker_enabled ? 1 : 0
+
+  project            = var.project_id
+  service            = "looker.googleapis.com"
+  disable_on_destroy = false
+}
+
+resource "google_project_service" "monitoring" {
+  count = var.monitoring_enabled ? 1 : 0
+
+  project            = var.project_id
+  service            = "monitoring.googleapis.com"
+  disable_on_destroy = false
+}
+
+resource "google_project_service" "bigquery" {
+  count = var.monitoring_enabled ? 1 : 0
+
+  project            = var.project_id
+  service            = "bigquery.googleapis.com"
+  disable_on_destroy = false
 }
